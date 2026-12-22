@@ -119,6 +119,9 @@ func SetClientConnectCallback(cb interface{}) error {
 // You can compare the `receivedColumns` and `clientColumns` to, for instance, compare the key 'email' to make sure the
 // client also provided the right email address for that account on the database.
 func SetLoginCallback(cb interface{}) error {
+	if settings == nil {
+		return errors.New("Settings not initialized. Call SetSettings before setting callbacks.")
+	}
 	if serverStarted {
 		return errors.New(ErrorServerRunning)
 	} else if callback, ok := cb.(func(string, int, map[string]interface{}, map[string]interface{}) bool); ok {
